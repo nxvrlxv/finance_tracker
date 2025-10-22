@@ -1,0 +1,14 @@
+#Python
+
+__pycache__/
+*.pyo
+*.pyd
+*.pyw
+*.py.class
+
+#VENV
+
+finance_tracker_venv/
+
+#json
+*.json
