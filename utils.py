@@ -27,8 +27,8 @@ def transes(manager):
         try:
             amount = int(input("Введите сумму: "))
         except ValueError:
-            print("Ошибка: некорректная сумма. Попробуйте снова")
-            return False
+            input("Ошибка: некорректная сумма. Нажмите Enter, чтобы попробовать снова")
+            return transes(manager)
             
         transaction = Transaction(amount, category)
         manager.add_transaction(transaction)
@@ -36,9 +36,12 @@ def transes(manager):
         return True
     if choice == '2':
         all_transactions = manager.get_all_transactions()
-        for t in all_transactions:
-            print(f"Категория: {t.category}")
-            print(f"Сумма: {t.amount}")
+        if all_transactions == []:
+            print("Сначала добавьте траты, чтобы их посмотреть")
+        else:
+            for t in all_transactions:
+                print(f"Категория: {t.category}")
+                print(f"Сумма: {t.amount}")
     if choice == "3":
         all_amount = manager.get_all_expences()
         print(f"Всего потрачено: {all_amount}")

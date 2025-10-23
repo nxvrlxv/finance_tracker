@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 class Transaction:
     id_counter = 1
     def __init__(self, amount, category):
-        self.transact_id = id_counter
-        id_counter += 1
+        self.transact_id = Transaction.id_counter
+        Transaction.id_counter += 1
         self.amount = amount
         self.category = category
         #self.type = type_
@@ -19,6 +19,18 @@ class Manager:
     def add_transaction(self, transaction: Transaction):
         self.transactions.append(transaction)
     
+    def delete_transaction(self, id: int):
+        for trans in self.transactions:
+            if trans.transact_id == id:
+                self.transactions.remove(trans)
+                break
+        print("Транзакция успешно удалена")
+        input("Чтобы вернуться в меню, нажмите Enter.")
+    
+    # def change_transaction(self, id: int):
+    #     for trans in self.transactions:
+    #         if trans.transact_id == id:
+
     def get_statistics(self):
         transactions = {}
         for i in self.transactions:
