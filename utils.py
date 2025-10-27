@@ -23,7 +23,7 @@ def transes(manager):
     choice = input().strip()
     
     if choice == "1":
-        category = input("Введите категорию транзакции: ")
+        category = input("Выберите категорию транзакции категорию транзакции: ")
         try:
             amount = int(input("Введите сумму: "))
         except ValueError:
@@ -42,6 +42,8 @@ def transes(manager):
             for t in all_transactions:
                 print(f"Категория: {t.category}")
                 print(f"Сумма: {t.amount}")
+                print(f"Дата добавления: {t.date_of_creation}")
+            input("Нажмите Enter, чтобы перейти в меню")
     if choice == "3":
         all_amount = manager.get_all_expences()
         print(f"Всего потрачено: {all_amount}")

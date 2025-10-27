@@ -1,10 +1,12 @@
 from models import Transaction, Manager
 from utils import menu, save_to_json, transes, analytics
+from storage import engine, Base
 
 
 
 def main():
     manager = Manager()
+    Base.metadata.create_all(bind=engine)
     while True:
         choice = menu()
         if choice == '1':

@@ -12,3 +12,6 @@ finance_tracker_venv/
 
 #json
 *.json
+
+#db
+*.db
